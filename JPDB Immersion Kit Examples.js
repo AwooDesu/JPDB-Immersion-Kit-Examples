@@ -28,7 +28,7 @@
     // should work. If you want to use special keys, check the linked page for how to represent them in the array
     // (link leads to the arrow keys part so you can compare with the array and be sure which part to write):
     // https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values#navigation_keys
-    const hotkeyOptions = ['None', 'ArrowLeft ArrowRight', ', .', '[ ]', 'Q W'];
+    const hotkeyOptions = ['Control', 'ArrowLeft ArrowRight', ', .', '[ ]', 'Q W'];
 
     const CONFIG = {
         IMAGE_WIDTH: '400px',
@@ -778,10 +778,18 @@
         // Create a speaker button with an icon and click event for audio playback
         const anchor = createAnchor('0.5rem');
         const icon = createIcon('ti ti-volume');
+        const key = 'p';
         anchor.appendChild(icon);
         anchor.addEventListener('click', (event) => {
             event.preventDefault();
             playAudio(soundUrl);
+        });
+
+        // Play audio when the specified key is pressed
+        document.addEventListener('keydown', (event) => {
+            if (event.key.toLowerCase() === key.toLowerCase()) {
+                playAudio(soundUrl);
+            }
         });
         return anchor;
     }
@@ -1342,6 +1350,17 @@
             translationText.style.color = 'var(--subsection-label-color)';
             translationText.style.maxWidth = CONFIG.IMAGE_WIDTH;
             translationText.style.whiteSpace = 'pre-wrap';
+
+            // Blur the translation until hovered
+            translationText.style.filter = 'blur(4px)';
+            translationText.style.transition = 'filter 0.3s ease';
+            translationText.style.cursor = 'pointer';
+            translationText.addEventListener('mouseenter', () => {
+                translationText.style.filter = 'blur(0)';
+            });
+            translationText.addEventListener('mouseleave', () => {
+                translationText.style.filter = 'blur(4px)';
+            });
             wrapperDiv.appendChild(translationText);
         }
     }
